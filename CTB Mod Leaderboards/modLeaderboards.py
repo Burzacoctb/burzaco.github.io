@@ -1666,14 +1666,20 @@ def specificScore(userIDToRankedPlays, userIDToLovedPlays, IDToUser, IDToBeatmap
                 oldScore = beatmapIDToScore.get(beatmapID,0)
                 beatmapIDToScore[beatmapID] = max(score, oldScore)
         scoreSum = 0
-        for (_,z) in beatmapIDToScore.items():
-            scoreSum += z
-        IDToTotalScore[x] += scoreSum
-    for (x,y) in IDToRankedScore.items():
-        IDToRankedScore[x] = round(y/1000000000, 2)
-    for (x,y) in IDToTotalScore.items():
-        IDToTotalScore[x] = round(y/1000000000, 2)
-    sortedScores = sorted(IDToRankedScore.items(), key=lambda item: item[1], reverse=True)
+        try:
+            for (_,z) in beatmapIDToScore.items():
+                scoreSum += z
+            IDToTotalScore[x] += scoreSum
+        except KeyError:
+            pass
+    try:
+        for (x,y) in IDToRankedScore.items():
+            IDToRankedScore[x] = round(y/1000000000, 2)
+        for (x,y) in IDToTotalScore.items():
+            IDToTotalScore[x] = round(y/1000000000, 2)
+        sortedScores = sorted(IDToRankedScore.items(), key=lambda item: item[1], reverse=True)
+    except:
+        pass
     IDToRankedRank = {}
     rank = 1
     for (x,y) in sortedScores:
