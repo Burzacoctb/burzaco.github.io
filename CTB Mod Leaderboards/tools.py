@@ -1,12 +1,13 @@
 import math
 import datetime
+from time import time
 
 # All the stuff that needs to be updated once a month
 # Also, remember to put the "this month" data into the "last month" folder
 # It's a giant hassle if you forget to do this
-oneMonthAgo = 1761955200 # 1751312100
+oneMonthAgo = 1761955200
 oneYearAgo = oneMonthAgo - 525600*60
-dateName = "1st Dec 2025"
+dateName = "1st Feb 2026"
 
 
 class beatmapSet:
